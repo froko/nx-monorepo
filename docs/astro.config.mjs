@@ -5,6 +5,11 @@ import remarkPlantuml from './src/plugins/remark-plantuml.mjs'
 
 // https://astro.build/config
 export default defineConfig({
+  // Set by the Docs workflow (from actions/configure-pages) when deploying to
+  // GitHub Pages, e.g. https://<owner>.github.io and /<repository>.
+  // Unset for local development and CI builds.
+  site: process.env.DOCS_SITE || undefined,
+  base: process.env.DOCS_BASE_PATH || undefined,
   // Keep outDir inside the project root. Astro stages image originals in a
   // fallback `.astro/` dir when outDir is outside cwd, which breaks image
   // optimization on a clean cache (e.g. in CI).
